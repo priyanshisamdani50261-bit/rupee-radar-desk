@@ -15,6 +15,8 @@ import { NewsCard } from "./NewsCard";
 import { Portfolio, ThemeExposure, themeWeights } from "./Portfolio";
 import { useSpeaker, useVoices } from "./speech";
 import { translatedFor, useTranslations } from "./translation";
+import { InstitutionalFlows } from "./Intelligence";
+import { toggleIndustry, type IndustryPreferences } from "./feed-preferences";
 
 type Tab = "command" | "portfolio" | "themes" | "calendar" | "smart" | "prefs" | "voice" | "health";
 const TABS: Tab[] = ["command", "portfolio", "themes", "calendar", "smart", "prefs"];
@@ -57,7 +59,7 @@ export function Desk() {
   const quotes = market.data?.quotes ?? [];
   const [sector,setSector] = useState("All Sectors");
   const [signalsOnly,setSignalsOnly] = useState(false);
-  const [industries,setIndustries] = useState<Record<string,boolean>>({});
+  const [industries,setIndustries] = useState<IndustryPreferences>({});
   const [articles,setArticles] = useState<ArchivedArticle[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
   const [menu, setMenu] = useState(false);
@@ -132,8 +134,8 @@ export function Desk() {
           {tab === "prefs" && <section className="space-y-3"><h2 className="text-2xl font-bold">Feed Preferences</h2>
             <label className="border-b p-3 flex items-center justify-between"><span><b>BSE/NSE Filings Only</b></span><input type="checkbox" className="size-5 accent-foreground" checked={filingsOnly} onChange={(e) => setFilingsOnly(e.target.checked)} /></label>
             <label className="border-b p-3 flex items-center justify-between"><b>Hide Noise stories</b><input type="checkbox" className="size-5 accent-foreground" checked={hideNoise} onChange={(e) => setHideNoise(e.target.checked)} /></label>
-            {["Defence","Banking","IT","Auto","Pharma","Semiconductors","Textiles"].map(i=><div key={i} className="flex justify-between border-b py-2 text-sm"><b>{i}</b><Button variant="outline" size="sm" onClick={()=>setIndustries({...industries,[i]:industries[i]===false})}>{industries[i]===false ? "+ Show More" : "− Hide"}</Button></div>)}
-            <p className="text-xs text-muted-foreground">Direct feed blocks are reported in Refresh details; no proxy bypasses or social rumours are used.</p></section>}
+            {["Defence","Banking","IT","Auto","Pharma","Semiconductors","Textiles"].map(i=><div key={i} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-sm"><b>{i}</b><div className="flex gap-2"><Button variant="outline" size="sm" className={`rounded-full ${industries[i] === "boost" ? "bg-gain text-primary-foreground border-gain" : ""}`} aria-pressed={industries[i] === "boost"} aria-label={`Boost ${i}`} onClick={()=>setIndustries(v=>toggleIndustry(v,i,"boost"))}>+ Boost</Button><Button variant="outline" size="sm" className={`rounded-full ${industries[i] === "hide" ? "bg-loss text-primary-foreground border-loss" : ""}`} aria-pressed={industries[i] === "hide"} aria-label={`Hide ${i}`} onClick={()=>setIndustries(v=>toggleIndustry(v,i,"hide"))}>− Hide</Button></div></div>)}
+            <p className="text-xs text-muted-foreground">Publisher-backed feeds only; no social rumours.</p></section>}
 
           {tab === "voice" && <VoiceSettings />}
         </main>
@@ -142,7 +144,7 @@ export function Desk() {
           <Widget title="🚩 Instant Red Flag Alerts">{user ? <>{redFlags.map(r=><p key={r.symbol+r.text} className="text-loss text-xs"><StockLink symbol={r.symbol} label={r.text}/></p>)}{overTheme.map(([t,w])=><Button key={t} variant="link" className="text-loss text-xs whitespace-normal h-auto" onClick={()=>setTab("health")}>{t} theme at {w.toFixed(0)}% (&gt;35%)</Button>)}{!redFlags.length && !overTheme.length && <p>No portfolio rule flags.</p>}</> : <p>Sign in for private stock alerts.</p>}</Widget>
           <Widget title="❤️ Weekly Portfolio Health"><Button variant="ghost" className="h-auto text-4xl font-bold p-0" onClick={()=>setTab("health")}>{user ? health : "—"}<span className="text-base">/100</span></Button><p className="text-xs text-muted-foreground">{overTheme.length} theme & {badSize.length} sizing issues</p></Widget>
           <Widget title={hour < 15 ? "☀️ Morning Market Brief" : "🌙 Evening Market Brief"}><p className="text-xs">{lang==="hi" ? "NIFTY और VIX का नवीनतम उपलब्ध सार।" : lang==="hinglish" ? "NIFTY aur VIX ka latest available brief." : "Latest available NIFTY and VIX brief."}</p>{articles.filter(a=>a.enrichment?.tag==="Signal").slice(0,3).map(a=><a key={a.id} href={a.link} target="_blank" rel="noopener noreferrer" className="block underline text-xs">{translatedFor(a,lang)?.headline ?? a.title} ↗</a>)}<div className="flex flex-wrap gap-2 text-xs">{holdings.slice(0,5).map(h=><StockLink key={h.id} symbol={h.symbol}/>)}</div>{brief.error && <p className="text-xs text-muted-foreground">{brief.error}</p>}</Widget>
-          <Widget title="💰 Smart Money FII/DII"><Button variant="link" onClick={()=>setTab("smart")}>Cash / Index F&O / Stock F&O</Button><p className="text-xs text-muted-foreground">Source-backed institutional figures only.</p></Widget>
+          <Widget title="💰 Smart Money FII/DII"><InstitutionalFlows compact/><Button variant="link" onClick={()=>setTab("smart")}>Full institutional report →</Button></Widget>
           <Widget title="🗺️ Sector Heatmap"><LiveHeatmap quotes={quotes} onSector={filterSector}/></Widget>
         </aside>
       </div>

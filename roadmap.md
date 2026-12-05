@@ -1,4 +1,8 @@
 # Final uploaded update
+- [ ] Auto-fetch exchange shareholding for holdings/watchlist with official verification links.
+- [ ] Populate institutional sidebar with dated cash and available derivatives figures.
+- [ ] Replace article-date calendar with official upcoming events and date filtering.
+- [ ] Remove Command Center diagnostics; add exclusive Boost/Hide preferences and feed ordering.
 - [ ] Finish private accounts, portfolio, watchlist, thesis and research notes; no profile data.
 - [ ] Persist appended, deduplicated verified RSS news; today default, one date picker, sector/source/Signal filters and industry preferences.
 - [ ] Own-key Gemini multilingual summaries, sectors, affected stocks and dictionary terms.

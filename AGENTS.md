@@ -33,3 +33,5 @@ use the editor.
 - Fetch RSS server-side from fixed publisher URLs and parse into plain-text articles; report blocked sources independently without a public proxy.
 - Private portfolio and note operations derive ownership from verified server middleware and use owner-only database policies; never accept an owner ID from the browser.
 - All Gemini consumers share one browser-safe endpoint configuration; keep private keys inside server handlers so model upgrades stay consistent without exposing credentials.
+- Market intelligence uses cached read-only server functions with official exchange filings and dated reports; parse percentages and traded notional deterministically, never infer missing institutional categories or treat news publication dates as event dates.
+- Industry preferences use one exclusive Boost/Hide state per sector and a stable feed-ranking helper so hiding always wins over boosting.

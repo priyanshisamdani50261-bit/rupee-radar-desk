@@ -1,8 +1,10 @@
 # Final uploaded update
-- [ ] Auto-fetch exchange shareholding for holdings/watchlist with official verification links.
-- [ ] Populate institutional sidebar with dated cash and available derivatives figures.
-- [ ] Replace article-date calendar with official upcoming events and date filtering.
-- [ ] Remove Command Center diagnostics; add exclusive Boost/Hide preferences and feed ordering.
+- [x] Auto-fetch exchange shareholding for holdings/watchlist with official verification links; verified DCXINDIA and TATASTEEL using a temporary account.
+- [x] Populate institutional sidebar with dated cash and available derivatives figures; verified cash and FII derivatives reports.
+- [x] Replace article-date calendar with official upcoming events and date filtering; verified watchlist dividend/record-date matching and exact-date selection.
+- [x] Remove Command Center diagnostics; add exclusive Boost/Hide preferences and feed ordering; 37 tests passed, desktop/mobile checked.
+- [ ] DII derivatives net figures — official FII derivatives report does not publish DII rupee-crore values.
+- [ ] Exhaustive all-market calendar — connected official feeds cover published NSE corporate actions/meetings and RBI MPC, not every BSE-only company or macro release.
 - [ ] Finish private accounts, portfolio, watchlist, thesis and research notes; no profile data.
 - [ ] Persist appended, deduplicated verified RSS news; today default, one date picker, sector/source/Signal filters and industry preferences.
 - [ ] Own-key Gemini multilingual summaries, sectors, affected stocks and dictionary terms.
